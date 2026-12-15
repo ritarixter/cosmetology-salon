@@ -1,0 +1,9 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+// Заглушки под будущие секции (якоря навигации)
+.section {
+  scroll-margin-top: var(--header-height);
+}

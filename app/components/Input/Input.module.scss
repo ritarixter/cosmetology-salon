@@ -1,0 +1,225 @@
+@use "../../styles/responsive" as *;
+
+$transition-base: 200ms ease;
+
+// ─── Wrapper ──────────────────────────────────────────────────────────────────
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+// ─── Label ────────────────────────────────────────────────────────────────────
+.label {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #f2f0eb;
+  cursor: pointer;
+  transition: color $transition-base;
+
+  .hasError & {
+    color: #ff6b6b;
+  }
+
+  .isDisabled & {
+    color: rgba(119, 119, 119, 0.5);
+    cursor: not-allowed;
+  }
+}
+
+// ─── Input wrapper (for icon placement) ───────────────────────────────────────
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+// ─── Native input ─────────────────────────────────────────────────────────────
+.input {
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+  padding: 0 0 4px;
+  font-family: var(--font-family-main);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: normal;
+  color: #f3f1ec;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #777;
+  border-radius: 0;
+  outline: none;
+  transition:
+    border-color $transition-base,
+    color $transition-base,
+    box-shadow $transition-base;
+  -webkit-appearance: none;
+  appearance: none;
+
+  // ─── Placeholder ───────────────────────────────────────────────────────
+  &::placeholder {
+    color: #777;
+    opacity: 1;
+  }
+
+  // Needed for Firefox
+  &::-moz-placeholder {
+    color: #777;
+    opacity: 1;
+  }
+
+  // ─── Hover ─────────────────────────────────────────────────────────────
+  &:not(:disabled):hover:not(:focus):not(:focus-visible) {
+    border-color: #aaa;
+  }
+
+  // ─── Focus ─────────────────────────────────────────────────────────────
+  &:focus, &:focus-visible {
+    border-color: var(--cl-main);
+    color: #f3f1ec;
+    caret-color: var(--cl-main);
+
+    &::placeholder {
+      opacity: 0.5;
+    }
+  }
+
+  // ─── Filled (has value) ────────────────────────────────────────────────
+  &:not(:placeholder-shown):not(:focus):not(:focus-visible) {
+    border-color: rgba(243, 241, 236, 0.4);
+  }
+
+  // ─── Disabled ──────────────────────────────────────────────────────────
+  &:disabled {
+    color: rgba(119, 119, 119, 0.5);
+    border-color: rgba(119, 119, 119, 0.3);
+    cursor: not-allowed;
+
+    &::placeholder {
+      color: rgba(119, 119, 119, 0.4);
+    }
+  }
+
+  // ─── With icon padding ─────────────────────────────────────────────────
+  &.withIcon {
+    padding-right: 48px;
+  }
+
+  // ─── Autofill override (cross-browser) ────────────────────────────────
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f3f1ec;
+    -webkit-box-shadow: 0 0 0 1000px #090909 inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: var(--cl-main);
+  }
+}
+
+// ─── Error state (applied via wrapper) ────────────────────────────────────────
+.hasError {
+  .input {
+    border-color: #ff6b6b;
+
+    &:hover,
+    &:focus {
+      border-color: #ff4d4d;
+    }
+  }
+}
+
+// ─── Disabled state (applied via wrapper) ─────────────────────────────────────
+.isDisabled {
+  pointer-events: none;
+}
+
+// ─── Icon button ─────────────────────────────────────────────────────────────
+.iconButton {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #777;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-radius: 6px;
+  transition:
+    color $transition-base,
+    outline-color $transition-base;
+
+  &:hover {
+    color: #f3f1ec;
+  }
+
+  &:focus-visible {
+    outline-color: var(--cl-main);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+// ─── Error / hint messages ────────────────────────────────────────────────────
+.error {
+  font-family: var(--font-family-main);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #ff6b6b;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+  pointer-events: none;
+}
+
+.errorVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hint {
+  font-family: var(--font-family-main);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #777;
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@include responsive(phone) {
+  .input {
+    font-size: 18px;
+    height: 56px;
+    min-height: 56px;
+  }
+}
+
+@include responsive(tiny) {
+  .input {
+    font-size: 16px;
+    height: 52px;
+    min-height: 52px;
+  }
+}

@@ -1,0 +1,386 @@
+@use "../../styles/responsive" as *;
+
+$ease: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$transition-color: 400ms $ease;
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+// Важно: backdrop-filter висит на ::before, а не на самом header —
+// иначе header стал бы containing block для fixed-меню на мобильных.
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-height);
+  // Компенсация скроллбара, пока страница заблокирована открытым меню
+  padding-right: var(--scrollbar-comp, 0px);
+  border-bottom: 1px solid #ddd0bf;
+  transition: border-color $transition-color;
+
+  // Слой стекла
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: rgba(95, 88, 79, 0.2); // #5F584F33
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    transition: background-color $transition-color;
+  }
+
+  // Тёплый тон в правой половине (Figma: градиент → #70533B, blend color).
+  // Без mix-blend-mode: в Chrome он отключает backdrop-filter у соседнего слоя.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 50%;
+    z-index: -1;
+    background: linear-gradient(
+      to right,
+      rgba(112, 83, 59, 0) 0%,
+      rgba(112, 83, 59, 0.5) 38.46%
+    );
+    pointer-events: none;
+    transition: opacity $transition-color;
+
+    @include responsive(tablet) {
+      display: none;
+    }
+  }
+}
+
+// После прокрутки — плотнее стекло и светлый текст, чтобы хэдер читался
+// поверх любых блоков страницы
+.scrolled {
+  border-bottom-color: rgba(221, 208, 191, 0.35);
+
+  &::before {
+    background-color: rgba(95, 88, 79, 0.62);
+  }
+}
+
+// Открытое меню: хэдер и панель меню — один кремовый лист
+.open {
+  border-bottom-color: var(--cl-background);
+
+  &::before {
+    background-color: var(--cl-background);
+  }
+
+  &::after {
+    opacity: 0;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+
+  // Меню (fixed) не занимает ячейку сетки: на планшете в строке
+  // логотип + CTA + бургер, на телефоне CTA скрыт — остаются две колонки
+  @include responsive(screen) {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  @include responsive(phone) {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.logo {
+  justify-self: start;
+}
+
+// ─── Navigation (desktop) ───────────────────────────────────────────────────
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 10px;
+}
+
+.navItem {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.17;
+  white-space: nowrap;
+  color: var(--cl-text);
+  transition: color $transition-color;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms $ease;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// Номера пунктов и нижняя часть есть только в мобильном меню
+.navIndex,
+.menuFooter {
+  display: none;
+}
+
+// Над первым экраном: пункты справа стоят на фото — они светлые (как в макете)
+.top .navList li:nth-child(n + 3) .navItem {
+  color: var(--cl-white);
+}
+
+.scrolled .navItem {
+  color: var(--cl-light);
+}
+
+.cta {
+  justify-self: end;
+  transition:
+    opacity 250ms ease,
+    visibility 0s linear 0s;
+}
+
+// ─── Burger ─────────────────────────────────────────────────────────────────
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  margin-right: -10px;
+  color: var(--cl-text);
+  transition: color $transition-color;
+
+  .scrolled & {
+    color: var(--cl-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    border-radius: 8px;
+  }
+}
+
+.burgerLine {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition:
+    transform 300ms $ease,
+    opacity 200ms ease;
+}
+
+.burgerOpen .burgerLine {
+  &:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  &:nth-child(2) {
+    opacity: 0;
+  }
+  &:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+// ─── Tablet / mobile ────────────────────────────────────────────────────────
+@include responsive(screen) {
+  .burger {
+    display: flex;
+  }
+
+  // В открытом меню своя кнопка записи — в хэдере её прячем
+  .open .cta {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 200ms ease,
+      visibility 0s linear 200ms;
+  }
+
+  // Полноэкранная панель того же цвета, что и хэдер в открытом состоянии
+  .navigation {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 8px calc(var(--page-padding) + var(--scrollbar-comp, 0px))
+      calc(32px + env(safe-area-inset-bottom)) var(--page-padding);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--cl-background);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 450ms $ease-out,
+      visibility 0s linear 450ms;
+  }
+
+  .navigationOpen {
+    clip-path: inset(0);
+    visibility: visible;
+    transition: clip-path 500ms $ease-out;
+  }
+
+  .navList {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  // Пункты и низ меню появляются каскадом
+  .navLi,
+  .menuFooter {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+  }
+
+  .navigationOpen .navLi,
+  .navigationOpen .menuFooter {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 500ms ease var(--menu-delay, 0ms),
+      transform 600ms $ease-out var(--menu-delay, 0ms);
+  }
+
+  .navLi {
+    border-bottom: 1px solid var(--cl-border);
+  }
+
+  // В меню пункты всегда тёмные на светлом фоне
+  .navItem,
+  .top .navList li:nth-child(n + 3) .navItem,
+  .scrolled .navItem {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    width: 100%;
+    padding: 22px 0;
+    font-family: var(--font-family-secondary);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--cl-text);
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .navIndex {
+    display: inline-block;
+    min-width: 24px;
+    font-family: var(--font-family-main);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cl-text-secondary);
+  }
+
+  .navLabel {
+    transition:
+      transform 300ms $ease,
+      font-style 0s;
+  }
+
+  .navItem:hover .navLabel,
+  .navItem:focus-visible .navLabel {
+    font-style: italic;
+    transform: translateX(6px);
+  }
+
+  .menuFooter {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .menuContacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 28px;
+  }
+
+  .menuContact {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cl-text-secondary);
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--cl-border);
+    transition:
+      color 200ms ease,
+      text-decoration-color 200ms ease;
+
+    &:hover {
+      color: var(--cl-text);
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+@include responsive(phone) {
+  .cta {
+    display: none !important;
+  }
+
+  .navItem,
+  .top .navList li:nth-child(n + 3) .navItem,
+  .scrolled .navItem {
+    padding: 18px 0;
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation,
+  .navigationOpen,
+  .navLi,
+  .menuFooter,
+  .burgerLine,
+  .navLabel,
+  .navItem::after {
+    transition: none !important;
+  }
+}

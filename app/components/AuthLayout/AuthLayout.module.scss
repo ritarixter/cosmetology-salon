@@ -1,0 +1,315 @@
+@use "../../styles/responsive" as *;
+
+$transition-base: 200ms ease;
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.loaderWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 240px;
+}
+
+.loader {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(243, 241, 236, 0.16);
+  border-top-color: var(--cl-main);
+  border-radius: 50%;
+  animation: auth-loader-spin 0.8s linear infinite;
+}
+
+@keyframes auth-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ─── Inner layout ─────────────────────────────────────────────────────────────
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// Left section — Info
+// ══════════════════════════════════════════════════════════════════════════════
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Eyebrow ──────────────────────────────────────────────────────────────────
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrowLine {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--cl-main);
+  flex-shrink: 0;
+}
+
+.eyebrowText {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cl-main);
+}
+
+// ─── Heading ──────────────────────────────────────────────────────────────────
+.heading {
+  font-family: var(--font-family-secondary);
+  font-size: 62px;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: #f3f1ec;
+  margin-top: 24px;
+  max-width: 720px;
+}
+
+// Used inside .heading by page-level components
+:global(.headingAccent) {
+  color: var(--cl-main);
+  font-family: var(--font-family-secondary);
+}
+
+// ─── Subtitle ─────────────────────────────────────────────────────────────────
+.subtitle {
+  font-family: var(--font-family-main);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777;
+  margin-top: 32px;
+}
+
+// ─── Secure block ─────────────────────────────────────────────────────────────
+.secureBlock {
+  margin-top: 64px;
+  border-top: 1px solid #777;
+}
+
+.secureTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 25px;
+}
+
+.secureTitle {
+  font-family: var(--font-family-secondary);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1;
+  color: #f3f1ec;
+  flex-shrink: 0;
+}
+
+.secureDescription {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777;
+  max-width: 260px;
+  text-align: right;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// Right section — Form panel
+// ══════════════════════════════════════════════════════════════════════════════
+
+.formSection {
+  width: 550px;
+  flex-shrink: 0;
+  border-top: 1px solid #777;
+  border-bottom: 1px solid #777;
+  padding: 33px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Form heading ─────────────────────────────────────────────────────────────
+.formHeading {
+  font-family: var(--font-family-secondary);
+  font-size: 47px;
+  font-weight: 400;
+  line-height: 1;
+  color: #f3f1ec;
+  margin-top: 32px;
+}
+
+// ─── Form subtitle ────────────────────────────────────────────────────────────
+.formSubtitle {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777;
+  margin-top: 16px;
+}
+
+// ─── Footer (sign in / create account link) ───────────────────────────────────
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+.footerText {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777;
+}
+
+.footerLink {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #f3f1ec;
+  text-decoration: none;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  border-radius: 4px;
+  transition:
+    color $transition-base,
+    outline-color $transition-base;
+
+  &:hover {
+    color: var(--cl-main);
+  }
+
+  &:focus-visible {
+    outline-color: var(--cl-main);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// Responsive
+// ══════════════════════════════════════════════════════════════════════════════
+
+@include responsive(fullscreen) {
+  .heading {
+    font-size: 52px;
+  }
+}
+
+@include responsive(screen) {
+  .page {
+    align-items: flex-start;
+    padding: 32px 20px 48px;
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .info {
+    max-width: 550px;
+    width: 100%;
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .secureBlock {
+    margin-top: 40px;
+  }
+
+  .secureTop {
+    display: none;
+  }
+
+  .formSection {
+    border-top: none;
+    max-width: 550px;
+    width: 100%;
+  }
+
+  .formHeading {
+    font-size: 38px;
+  }
+}
+
+@include responsive(phone) {
+  .page {
+    padding: 24px 16px 40px;
+  }
+
+  .loaderWrap {
+    min-height: 180px;
+  }
+
+  .heading {
+    font-size: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .formHeading {
+    font-size: 32px;
+  }
+
+  .secureBlock {
+    margin-top: 32px;
+  }
+
+  .secureTitle {
+    font-size: 22px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@include responsive(tiny) {
+  .heading {
+    font-size: 28px;
+  }
+
+  .formHeading {
+    font-size: 28px;
+  }
+}

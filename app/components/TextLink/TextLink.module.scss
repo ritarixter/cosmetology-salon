@@ -1,0 +1,31 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: underline !important;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  transition: opacity 250ms ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.dark {
+  color: var(--cl-text);
+}
+
+.light {
+  color: var(--cl-light);
+}

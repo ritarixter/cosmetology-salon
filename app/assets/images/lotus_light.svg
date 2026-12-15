@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.8888" height="41.2344" viewBox="0 0 36.8888 41.2344" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lotus">
+<path id="left-petal" d="M18.4444 40.0344C6.7038 39.1312 0.381929 28.2937 1.28505 14.7469C11.2194 19.2625 13.0257 30.1 18.4444 40.0344Z" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF7EF"/>
+<path id="right-petal" d="M18.4444 40.0344C30.185 39.1312 36.5069 28.2937 35.6038 14.7469C25.6694 19.2625 23.8631 30.1 18.4444 40.0344Z" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF7EF"/>
+<path id="center-petal" d="M18.4442 40.0344C10.3161 28.2937 12.1224 12.9406 18.4442 1.2C24.7661 12.9406 26.5724 28.2937 18.4442 40.0344Z" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF7EF"/>
+</g>
+</svg>

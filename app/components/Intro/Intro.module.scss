@@ -1,0 +1,128 @@
+@use "../../styles/responsive" as *;
+
+// Макет: 1920 × 958, заголовок с top 290, подзаголовок 562, кнопка 824
+.intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: max(640px, min(100svh, 958px));
+  overflow: hidden;
+  background-color: var(--cl-background);
+
+  @include responsive(tablet) {
+    min-height: max(600px, 100svh);
+  }
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  // На планшете и телефоне фото уходит под текст — осветляем только зону
+  // текста. Сверху (под хэдером) осветления нет, иначе стекло хэдера
+  // превращается в белёсую полосу.
+  @include responsive(tablet) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 95% 26% at 18% calc(var(--header-height) + 22%),
+        rgba(251, 247, 241, 0.8) 0%,
+        rgba(251, 247, 241, 0.55) 55%,
+        rgba(251, 247, 241, 0) 100%
+      );
+    }
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: introZoom 2400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @include responsive(tablet) {
+    object-position: 72% center;
+  }
+}
+
+@keyframes introZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding-top: calc(var(--header-height) + clamp(48px, 9.375vw, 180px));
+  padding-bottom: clamp(40px, 4.167vw, 80px);
+}
+
+.content {
+  max-width: 880px;
+}
+
+.title {
+  color: var(--cl-text);
+}
+
+.line,
+.appear {
+  animation: introAppear 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--appear-delay, 0ms);
+}
+
+.line {
+  display: block;
+}
+
+@keyframes introAppear {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.subtitle {
+  max-width: 426px;
+  margin-top: 32px;
+  margin-left: 4px; // в макете подзаголовок смещён на 4px (132 vs 128)
+  color: var(--cl-text-secondary);
+
+  @include responsive(tablet) {
+    margin-top: 20px;
+    margin-left: 0;
+  }
+}
+
+.actions {
+  display: flex;
+
+  @include responsive(tiny) {
+    > * {
+      width: 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .line,
+  .appear {
+    animation: none;
+  }
+}

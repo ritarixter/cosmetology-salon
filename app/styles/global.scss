@@ -1,0 +1,149 @@
+@use "responsive.scss" as *;
+
+// ═════════════════════════════════════════════════════════════════════════════
+//  Design tokens — Figma «Дизайн система»
+// ═════════════════════════════════════════════════════════════════════════════
+:root {
+  // Шрифты
+  --font-family-main: "Manrope", sans-serif;
+  --font-family-secondary: "Playfair Display", serif;
+
+  // Палитра
+  --cl-background: #fbf7f1; // Фон
+  --cl-card: #ffffff; // Карточки
+  --cl-text: #292621; // Текст и CTA
+  --cl-text-secondary: #5f584f; // Вторичный текст
+  --cl-sand: #eee1d2; // Песочный акцент
+  --cl-marquee: #603030; // Бегущая строка
+  --cl-border: #d9ccba; // Обводка
+  --cl-light: #fff7ef; // Светлый текст на тёмном фоне
+  --cl-white: #ffffff;
+
+  // Совместимость со старыми компонентами (auth-страницы, уведомления)
+  --cl-main: var(--cl-text);
+  --cl-main-active: var(--cl-text-secondary);
+  --cl-black: #000;
+
+  // Сетка: макет 1920, контент 1664, поля 128
+  --page-max-width: 1920px;
+  --page-padding: clamp(20px, 6.667vw, 128px);
+
+  // Высота фиксированного хэдера
+  --header-height: 110px;
+
+  @include responsive(screen) {
+    --header-height: 88px;
+  }
+
+  @include responsive(phone) {
+    --header-height: 72px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  font-family: var(--font-family-main);
+  color: var(--cl-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--cl-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+//  Typography
+//  Playfair Display — заголовки, Manrope — текст и кнопки.
+// ═════════════════════════════════════════════════════════════════════════════
+h1,
+.h1 {
+  font-family: var(--font-family-secondary);
+  font-size: clamp(40px, 4.167vw, 80px); // 80px на 1920
+  font-weight: 400;
+  line-height: 1;
+
+  @include responsive(phone) {
+    font-size: clamp(30px, 8.6vw, 40px);
+  }
+}
+
+h2,
+.h2 {
+  font-family: var(--font-family-secondary);
+  font-size: clamp(36px, 3.333vw, 64px); // 64px на 1920
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+h3,
+.h3 {
+  font-family: var(--font-family-secondary);
+  font-size: clamp(22px, 1.406vw, 27px); // 27px · 600
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+h4,
+.h4 {
+  font-family: var(--font-family-secondary);
+  font-size: clamp(24px, 1.667vw, 32px); // 32px — подзаголовки блоков
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+// Курсивный акцент внутри заголовков: «Студия <em>косметологии</em>»
+.accent {
+  font-style: italic;
+}
+
+// Подзаголовок первого экрана — Manrope 32px
+.lead {
+  font-family: var(--font-family-main);
+  font-size: clamp(20px, 1.667vw, 32px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+// Основной текст — Manrope 21px
+.text-lg {
+  font-family: var(--font-family-main);
+  font-size: clamp(17px, 1.094vw, 21px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+// Мелкий текст — Manrope 16px
+.text {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+// Кнопки и ссылки — Manrope 16px · 700
+.text-bold {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

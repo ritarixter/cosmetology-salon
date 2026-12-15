@@ -1,0 +1,62 @@
+@use "../../styles/responsive" as *;
+
+// Лотос — область 57.8px, сам знак 36.9×41.2 с внутренними полями (как в Figma)
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-left: -13px; // визуально выравниваем лепестки по полю 128px
+  border-radius: 8px;
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  transition:
+    opacity 250ms ease,
+    color 300ms ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:focus-visible {
+    outline-color: currentColor;
+  }
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 57.8px;
+  height: 57.8px;
+
+  img {
+    display: block;
+  }
+
+  @include responsive(phone) {
+    width: 44px;
+    height: 44px;
+    transform: scale(0.8);
+  }
+}
+
+.text {
+  font-family: var(--font-family-secondary);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.17;
+  white-space: nowrap;
+
+  @include responsive(phone) {
+    font-size: 24px;
+  }
+}
+
+.dark {
+  color: var(--cl-text);
+}
+
+.light {
+  color: var(--cl-light);
+}
