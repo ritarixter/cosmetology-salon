@@ -38,6 +38,15 @@ export const content_en = {
   },
   pages: {
     home: {
+      marqueeLabel: "Popular treatments",
+      marqueeItems: [
+        "Pressotherapy",
+        "Laser resurfacing",
+        "Vacuum massage",
+        "Biorevitalization",
+        "Body myostimulation",
+        "Plasma therapy",
+      ],
       intro: {
         titleLines: ["Studio of hardware", "and aesthetic"],
         titleAccent: "cosmetology",

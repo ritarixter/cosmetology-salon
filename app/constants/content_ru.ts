@@ -8,7 +8,7 @@ export const content_ru: ContentType = {
       navLinks: [
         { label: "Процедуры", href: "#procedures" },
         { label: "О студии", href: "#about" },
-        { label: "Обучение", href: "#training" },
+        { label: "Обучение", href: "#contacts" },
         { label: "Контакты", href: "#contacts" },
       ],
       cta: "Записаться в чате",
@@ -41,10 +41,19 @@ export const content_ru: ContentType = {
   },
   pages: {
     home: {
+      marqueeLabel: "Популярные процедуры",
+      marqueeItems: [
+        "Прессотерапия",
+        "Лазерная шлифовка",
+        "Вакуумный массаж",
+        "Биоревитализация",
+        "Миостимуляция тела",
+        "Плазмолифтинг",
+      ],
       intro: {
         titleLines: ["Студия аппаратной", "и эстетической"],
         titleAccent: "косметологии",
-        subtitle: "Инновации и забота — ваш путь к естественной красоте",
+        subtitle: "Инновации и забота — ваш\nпуть к естественной\nкрасоте",
         cta: "Посмотреть процедуры",
         ctaHref: "#procedures",
       },

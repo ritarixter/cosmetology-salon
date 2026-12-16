@@ -1,0 +1,126 @@
+@use "../../styles/responsive" as *;
+
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background-color: var(--cl-card);
+}
+
+.apparatusCard {
+  .image {
+    aspect-ratio: 1.8;
+  }
+
+  .content {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .title {
+    margin-bottom: 18px;
+    font-size: clamp(20px, 1.458vw, 28px);
+    font-weight: 400;
+    line-height: 1.13;
+  }
+
+  .moreButton {
+    width: 132px;
+    min-width: 132px;
+    height: 46px;
+    min-height: 46px;
+    margin-top: 0;
+    padding-inline: 12px;
+    text-align: center;
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 544 / 303;
+  object-fit: cover;
+}
+
+.content {
+  min-height: 121px;
+  padding: 16px 26px 14px;
+}
+
+.title {
+  margin: 0;
+  color: var(--cl-text);
+  font-family: var(--font-family-secondary);
+  font-size: clamp(18px, 1.406vw, 27px);
+  font-weight: 600;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.moreButton {
+  min-width: 125px;
+  min-height: 45px;
+  margin-top: 15px;
+  padding: 8px 16px;
+  border: 1px solid var(--cl-border);
+  border-radius: 999px;
+  color: var(--cl-text);
+  background-color: var(--cl-white);
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+
+  &:hover {
+    background-color: var(--cl-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cl-text);
+    outline-offset: 3px;
+  }
+}
+
+@include responsive(tablet) {
+  .content {
+    padding-inline: 20px;
+  }
+
+  .apparatusCard .content {
+    padding: 18px;
+  }
+}
+
+@include responsive(phone) {
+  .content {
+    min-height: 110px;
+    padding: 14px 18px 12px;
+  }
+
+  .title {
+    font-size: clamp(17px, 3.5vw, 21px);
+  }
+
+  .moreButton {
+    min-height: 40px;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .apparatusCard {
+    .content {
+      padding: 18px;
+    }
+
+    .title {
+      margin-bottom: 12px;
+      font-size: clamp(18px, 4vw, 22px);
+    }
+
+    .moreButton {
+      margin-top: 0;
+    }
+  }
+}

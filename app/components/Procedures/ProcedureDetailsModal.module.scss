@@ -1,0 +1,195 @@
+@use "../../styles/responsive" as *;
+
+.backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(41 38 33 / 47%);
+}
+
+.dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: 356px minmax(0, 1fr);
+  gap: 36px;
+  width: min(1012px, 100%);
+  max-height: min(654px, calc(100dvh - 48px));
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--cl-background);
+}
+
+.image {
+  display: block;
+  width: 356px;
+  height: 606px;
+  max-height: calc(100dvh - 96px);
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.content {
+  min-width: 0;
+  padding: 59px 0 16px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cl-border) transparent;
+}
+
+.title {
+  margin: 0;
+  padding-right: 112px;
+  color: var(--cl-text);
+  font-family: var(--font-family-secondary);
+  font-size: 37px;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.description {
+  margin: 35px 0 0;
+  color: var(--cl-text-secondary);
+  font-family: var(--font-family-main);
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.details {
+  display: grid;
+  gap: 13px;
+  margin: 20px 0 0;
+}
+
+.detail dt {
+  margin: 0 0 3px;
+  color: #70533b;
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.detail dd {
+  margin: 0;
+  color: var(--cl-text-secondary);
+  font-family: var(--font-family-main);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.closeButton {
+  position: absolute;
+  z-index: 1;
+  top: 23px;
+  right: 25px;
+  min-width: 105px;
+  height: 45px;
+  padding: 0 18px;
+  border: 1px solid var(--cl-border);
+  border-radius: 999px;
+  color: var(--cl-text);
+  background: var(--cl-white);
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--cl-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cl-text);
+    outline-offset: 3px;
+  }
+}
+
+@include responsive(tablet) {
+  .dialog {
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+  }
+
+  .content {
+    padding-top: 56px;
+  }
+
+  .title {
+    font-size: clamp(28px, 4vw, 37px);
+  }
+
+  .description {
+    font-size: 17px;
+  }
+
+  .detail dd {
+    font-size: 16px;
+  }
+}
+
+@include responsive(phone) {
+  .backdrop {
+    padding: 12px;
+  }
+
+  .dialog {
+    display: block;
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 14px;
+    overflow-y: auto;
+    border-radius: 20px;
+  }
+
+  .image {
+    width: 100%;
+    height: clamp(170px, 29dvh, 240px);
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .content {
+    padding: 22px 2px 6px;
+    overflow: visible;
+  }
+
+  .title {
+    padding-right: 96px;
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  .description {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  .details {
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .detail dt {
+    font-size: 14px;
+  }
+
+  .detail dd {
+    font-size: 15px;
+  }
+
+  .closeButton {
+    top: 21px;
+    right: 21px;
+    min-width: 90px;
+    height: 40px;
+    font-size: 14px;
+  }
+}

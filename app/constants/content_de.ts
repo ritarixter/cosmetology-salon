@@ -40,6 +40,15 @@ export const content_de: ContentType = {
   },
   pages: {
     home: {
+      marqueeLabel: "Beliebte Behandlungen",
+      marqueeItems: [
+        "Pressotherapie",
+        "Laser-Hauterneuerung",
+        "Vakuummassage",
+        "Biorevitalisierung",
+        "Körpermyostimulation",
+        "Plasmatherapie",
+      ],
       intro: {
         titleLines: ["Studio für apparative", "und ästhetische"],
         titleAccent: "Kosmetologie",
