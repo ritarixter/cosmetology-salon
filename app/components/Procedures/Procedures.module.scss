@@ -7,7 +7,6 @@
 
 .apparatusSection {
   padding-block: 72px;
-  background-color: var(--cl-background-alt);
 }
 
 .title {
@@ -17,11 +16,6 @@
   font-size: clamp(40px, 3.333vw, 64px);
   font-weight: 400;
   line-height: 1;
-}
-
-.apparatusTitle {
-  font-size: 56px;
-  line-height: 1.13;
 }
 
 .tabs {
@@ -38,10 +32,12 @@
 }
 
 .apparatusTabs {
-  height: 72px;
-  align-items: flex-start;
+  min-height: 72px;
+  height: auto;
+  box-sizing: border-box;
+  align-items: center;
   margin-top: 24px;
-  padding-top: 24px;
+  padding-block: 12px;
 }
 
 .tab {
@@ -86,12 +82,6 @@
   margin-top: 54px;
 }
 
-@include responsive(screen) {
-  .apparatusTitle {
-    font-size: clamp(42px, 4.667vw, 56px);
-  }
-}
-
 @include responsive(tablet) {
   .section {
     padding-block: 64px 88px;
@@ -126,14 +116,18 @@
   }
 
   .tabs {
+    flex-direction: column;
+    align-items: stretch;
     margin-top: 20px;
+    overflow: visible;
   }
 
-  .apparatusTitle {
-    font-size: clamp(36px, 8vw, 44px);
+  .tab {
+    width: 100%;
   }
 
   .apparatusTabs {
+    min-height: 0;
     height: auto;
     margin-top: 20px;
     padding-top: 0;

@@ -12,9 +12,7 @@ export function Procedures() {
   const [selectedTreatment, setSelectedTreatment] = useState<Procedure | null>(null);
   const isApparatus = category === "apparatus";
   const treatments = isApparatus ? apparatusTreatments : cosmetologyTreatments;
-  const orderedCategories: Category[] = isApparatus
-    ? ["apparatus", "cosmetology"]
-    : ["cosmetology", "apparatus"];
+  const categories: Category[] = ["cosmetology", "apparatus"];
   const closeDetails = useCallback(() => setSelectedTreatment(null), []);
 
   return (
@@ -24,10 +22,7 @@ export function Procedures() {
       aria-labelledby="procedures-title"
     >
       <Container>
-        <h2
-          id="procedures-title"
-          className={`${styles.title} ${isApparatus ? styles.apparatusTitle : ""}`}
-        >
+        <h2 id="procedures-title" className={styles.title}>
           Процедуры
         </h2>
 
@@ -36,7 +31,7 @@ export function Procedures() {
           role="tablist"
           aria-label="Направления процедур"
         >
-          {orderedCategories.map((tabCategory) => {
+          {categories.map((tabCategory) => {
             const isActive = category === tabCategory;
             const tabId = tabCategory === "cosmetology" ? "cosmetology-tab" : "apparatus-tab";
 

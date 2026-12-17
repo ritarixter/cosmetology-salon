@@ -18,24 +18,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-
-  // Светлая вуаль нужна только на телефоне, где текст занимает всю ширину.
-  @include responsive(phone) {
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        var(--cl-background) 0%,
-        rgba(251, 247, 241, 0.98) 38%,
-        rgba(251, 247, 241, 0.82) 48%,
-        rgba(251, 247, 241, 0.28) 63%,
-        rgba(251, 247, 241, 0) 76%
-      );
-    }
-  }
 }
 
 .image {
@@ -51,7 +33,7 @@
   }
 
   @include responsive(phone) {
-    object-position: 72% center;
+    object-position: 60% center;
   }
 }
 
@@ -80,17 +62,21 @@
 .title {
   color: var(--cl-text);
   font-family: var(--font-family-secondary);
-  font-size: clamp(34px, 3.333vw, 64px);
+  font-size: 80px;
   font-style: normal;
   font-weight: 400;
   line-height: 100%;
 
-  @include responsive(screen) {
-    font-size: clamp(34px, 3.333vw, 40px);
+  @include responsive(fullscreen) {
+    font-size: 68px;
+  }
+
+  @media (min-width: 841px) and (max-width: 1000px) {
+    font-size: 38px;
   }
 
   @include responsive(tablet) {
-    font-size: clamp(30px, 4.048vw, 34px);
+    font-size: 45px;
   }
 
   @include responsive(phone) {
@@ -121,7 +107,7 @@
 
 .subtitle {
   font-family: var(--font-family-main);
-  font-size: clamp(18px, 1.563vw, 30px);
+  font-size: 35px;
   font-style: normal;
   font-weight: 400;
   line-height: 110%;
@@ -131,12 +117,14 @@
   margin-left: 4px; // в макете подзаголовок смещён на 4px (132 vs 128)
   color: var(--cl-text-secondary);
 
-  @include responsive(screen) {
-    max-width: clamp(245px, 22vw, 451px);
+  @media (min-width: 841px) and (max-width: 1000px) {
+    max-width: 400px;
+    font-size: 28px;
   }
 
   @include responsive(tablet) {
-    max-width: clamp(245px, 26vw, 325px);
+    max-width: clamp(260px, calc(26vw + 15px), 340px);
+    font-size: clamp(20px, 3vw, 26px);
   }
 
   @include responsive(phone) {

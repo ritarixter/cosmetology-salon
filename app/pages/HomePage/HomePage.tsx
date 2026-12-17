@@ -1,6 +1,8 @@
 import { Intro } from "~/components/Intro/Intro";
 import { TreatmentMarquee } from "../../components/TreatmentMarquee/TreatmentMarquee";
 import { Procedures } from "~/components/Procedures/Procedures";
+import { AboutSection } from "~/components/AboutSection/AboutSection";
+import { TrainingSection } from "~/components/TrainingSection/TrainingSection";
 import styles from "./HomePage.module.scss";
 
 export const HomePage = () => {
@@ -9,10 +11,8 @@ export const HomePage = () => {
       <Intro />
       <TreatmentMarquee />
       <Procedures />
-
-      {/* Следующие секции по макету */}
-      <section id="about" className={styles.section} />
-      <section id="training" className={styles.section} />
+      <AboutSection />
+      <TrainingSection />
     </main>
   );
 };

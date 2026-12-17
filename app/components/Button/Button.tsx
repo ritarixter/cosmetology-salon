@@ -10,9 +10,17 @@ import styles from "./Button.module.scss";
  *  - primary   — тёмная заливка (#292621), белый текст: «Посмотреть процедуры»
  *  - secondary — белая заливка, обводка #D9CCBA: «Подробнее»
  *  - outlineLight — полупрозрачная, светлый текст: CTA в хэдере
- *  - glass     — стекло с белой обводкой: CTA в футере
+ *  - glass     — стекло с белой обводкой
+ *  - softGlass — приглушённая полупрозрачная заливка: CTA в футере
+ *  - textLight — светлый текстовый CTA поверх фотографии
  */
-export type ButtonVariant = "primary" | "secondary" | "outlineLight" | "glass";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outlineLight"
+  | "glass"
+  | "softGlass"
+  | "textLight";
 export type ButtonSize = "md" | "lg";
 
 interface CommonProps {

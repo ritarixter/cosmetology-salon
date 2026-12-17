@@ -11,14 +11,23 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   min-height: 430px;
   color: var(--cl-white);
   overflow: hidden;
+  opacity: 0;
+  transform: translateY(56px);
+  transition:
+    opacity 850ms $ease-out,
+    transform 850ms $ease-out;
 }
 
-// Стекло: фото под футером видно, слегка размыто и преломлено
+// Полупрозрачное стекло: фото под футером видно и слегка размыто
 .glass {
-  background-color: rgba(8, 8, 8, 0.2); // #08080833
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-  backdrop-filter: blur(18px) saturate(120%);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  // Перекрытие покрывает полную высоту стеклянного футера, чтобы фото
+  // блока «Обучение» оставалось под всей его прозрачной областью.
+  --footer-overlap: 430px;
+  background: rgba(8, 8, 8, 0.20);
+  // Keep the photo recognizable through a matte finish; the stronger blur on
+  // the header would hide too much detail in this larger overlapping surface.
+  -webkit-backdrop-filter: blur(6px) saturate(112%);
+  backdrop-filter: blur(6px) saturate(112%);
 }
 
 // Без фото под футером — тёмная подложка в тон затемнения макета (#231C14)
@@ -35,8 +44,8 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   padding-bottom: 24px;
 
   @include responsive(tablet) {
-    padding-top: 56px;
-    padding-bottom: 28px;
+    padding-top: 28px;
+    padding-bottom: 14px;
   }
 }
 
@@ -49,7 +58,7 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   @include responsive(tablet) {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 14px;
   }
 }
 
@@ -72,22 +81,32 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   padding: 16px 0 24px;
   line-height: 1.14; // 24px на 21px
   color: var(--cl-white);
+
+  @include responsive(tablet) {
+    padding: 6px 0 0;
+  }
 }
 
 .cta {
   min-height: 56px !important;
   padding: 0 24px !important;
   border-radius: 32px !important;
+
+  @include responsive(tablet) {
+    margin-top: 15px;
+  }
 }
 
 .contacts {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 400px;
   padding-top: 30px;
 
   @include responsive(tablet) {
     padding-top: 0;
+    width: auto;
   }
 }
 
@@ -100,6 +119,10 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   gap: 24px;
   padding: 16px 0 12px;
+
+  @include responsive(tablet) {
+    padding: 4px 0 2px;
+  }
 }
 
 .link {
@@ -120,6 +143,10 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     outline-offset: 2px;
     border-radius: 4px;
   }
+
+  @include responsive(tablet) {
+    min-height: 38px;
+  }
 }
 
 // ─── Bottom ─────────────────────────────────────────────────────────────────
@@ -132,8 +159,10 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   padding-top: 71px;
 
   @include responsive(tablet) {
-    grid-template-columns: 1fr;
-    padding-top: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 14px;
   }
 }
 
@@ -145,8 +174,20 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   @include responsive(tablet) {
     justify-content: flex-start;
     flex-wrap: wrap;
-    column-gap: 46px;
-    row-gap: 8px;
+    column-gap: 32px;
+    row-gap: 4px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .contacts {
+    align-items: flex-end;
+    width: 100%;
+    text-align: right;
+  }
+
+  .contactsList {
+    justify-content: flex-end;
   }
 }
 
@@ -187,11 +228,75 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   transform: none;
 }
 
+.visible.footer {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .top,
-  .bottom {
+  .bottom,
+  .footer {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+@media (max-width: 1265px) {
+  .glass {
+    --footer-overlap: 430px;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.2) 0%,
+      rgba(8, 8, 8, 0.26) 35%,
+      rgba(8, 8, 8, 0.72) calc(100% - 30px),
+      rgba(8, 8, 8, 0.94) 100%
+    );
+  }
+}
+
+@include responsive(tablet) {
+  .glass {
+    --footer-overlap: 430px;
+  }
+}
+
+@include responsive(phone) {
+  .glass {
+    --footer-overlap: 430px;
+  }
+}
+
+@include responsive(phone) {
+  .title {
+    font-size: 30px;
+  }
+
+  .contacts {
+    align-items: flex-start;
+    width: auto;
+    text-align: left;
+  }
+
+  .contactsList {
+    justify-content: flex-start;
+  }
+
+  .inner {
+    padding-top: 22px;
+    padding-bottom: 12px;
+  }
+
+  .top {
+    gap: 12px;
+  }
+
+  .cta {
+    min-height: 50px !important;
+  }
+
+  .bottom {
+    padding-top: 12px;
   }
 }
