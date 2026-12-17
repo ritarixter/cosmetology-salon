@@ -18,14 +18,9 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     transform 850ms $ease-out;
 }
 
-// Полупрозрачное стекло: фото под футером видно и слегка размыто
 .glass {
-  // Перекрытие покрывает полную высоту стеклянного футера, чтобы фото
-  // блока «Обучение» оставалось под всей его прозрачной областью.
   --footer-overlap: 430px;
   background: rgba(8, 8, 8, 0.20);
-  // Keep the photo recognizable through a matte finish; the stronger blur on
-  // the header would hide too much detail in this larger overlapping surface.
   -webkit-backdrop-filter: blur(6px) saturate(112%);
   backdrop-filter: blur(6px) saturate(112%);
 }

@@ -120,7 +120,6 @@
 }
 
 @media (min-width: 1201px) {
-  // На широких экранах список продолжается до левого края фотографии.
   .reasonList {
     margin-right: calc(-1 * clamp(28px, 2.917vw, 56px));
   }

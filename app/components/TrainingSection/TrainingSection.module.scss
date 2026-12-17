@@ -108,8 +108,6 @@
 
 @include responsive(tablet) {
   .section {
-    // Reserve room for the training copy before the footer overlaps the
-    // lower part of the photo; the footer's bottom then aligns with this edge.
     min-height: max(900px, 120svh);
   }
 

@@ -16,7 +16,6 @@ const procedureSlides = firstProcedure
     ]
   : apparatusTreatments;
 
-/** Studio introduction and the four reasons to choose the studio. */
 export function AboutSection() {
   const { content } = useLang();
   const about = content.pages.home.about;

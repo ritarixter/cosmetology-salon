@@ -7,7 +7,6 @@ interface ProcedureCardProps {
   onMoreClick: () => void;
 }
 
-/** Карточка процедуры для сеток разных направлений. */
 export function ProcedureCard({ title, image, variant = "standard", onMoreClick }: ProcedureCardProps) {
   const cardClassName = [
     styles.card,

@@ -1,7 +1,6 @@
 import { useLang } from "~/hooks/useLang";
 import styles from "./TreatmentMarquee.module.scss";
 
-/** Бегущая строка с основными процедурами студии. */
 export function TreatmentMarquee() {
   const { content } = useLang();
   const { marqueeItems, marqueeLabel } = content.pages.home;

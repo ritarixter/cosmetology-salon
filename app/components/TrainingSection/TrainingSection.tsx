@@ -4,7 +4,6 @@ import { useLang } from "~/hooks/useLang";
 import trainingPhoto from "~/assets/images/training/training-photo.png";
 import styles from "./TrainingSection.module.scss";
 
-/** Training callout over the full-bleed studio photo. */
 export function TrainingSection() {
   const { content } = useLang();
   const training = content.pages.home.training;
