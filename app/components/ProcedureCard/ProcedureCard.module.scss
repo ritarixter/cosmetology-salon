@@ -71,10 +71,22 @@
   font-weight: 700;
   line-height: 1.35;
   cursor: pointer;
-  transition: background-color 180ms ease;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
 
-  &:hover {
-    background-color: var(--cl-background);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--cl-text);
+      color: var(--cl-white);
+      background-color: var(--cl-text);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
   }
 
   &:focus-visible {

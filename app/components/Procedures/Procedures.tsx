@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { Container } from "~/components/Container/Container";
 import { ProcedureCard } from "~/components/ProcedureCard/ProcedureCard";
+import { useReveal } from "~/components/Reveal/Reveal";
 import { ProcedureDetailsModal } from "./ProcedureDetailsModal";
 import { apparatusTreatments, cosmetologyTreatments, type Procedure } from "./procedureData";
 import styles from "./Procedures.module.scss";
@@ -14,6 +15,10 @@ export function Procedures() {
   const treatments = isApparatus ? apparatusTreatments : cosmetologyTreatments;
   const categories: Category[] = ["cosmetology", "apparatus"];
   const closeDetails = useCallback(() => setSelectedTreatment(null), []);
+  // Карточки появляются, когда сетка впервые попадает во вьюпорт
+  const { ref: gridRef, isVisible: isGridVisible } = useReveal<HTMLDivElement>({
+    threshold: 0.1,
+  });
 
   return (
     <section
@@ -53,15 +58,22 @@ export function Procedures() {
         </div>
 
         <div
+          ref={gridRef}
           id="procedures-panel"
-          className={`${styles.grid} ${isApparatus ? styles.apparatusGrid : ""}`}
+          className={`${styles.grid} ${isApparatus ? styles.apparatusGrid : ""} ${
+            isGridVisible ? styles.gridVisible : ""
+          }`}
           role="tabpanel"
           aria-labelledby={isApparatus ? "apparatus-tab" : "cosmetology-tab"}
           tabIndex={0}
         >
-          {treatments.map((treatment) => (
+          {treatments.map((treatment, index) => (
             <ProcedureCard
-              key={treatment.id}
+              // Категория в ключе пересоздаёт карточки при смене вкладки,
+              // и анимация появления проигрывается заново
+              key={`${category}-${treatment.id}`}
+              className={styles.card}
+              style={{ ["--card-delay" as string]: `${index * 90}ms` }}
               title={treatment.title}
               image={treatment.image}
               variant={isApparatus ? "apparatus" : "standard"}

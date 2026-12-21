@@ -170,10 +170,22 @@ $transition-color: 400ms $ease;
   padding: 10px;
   margin-right: -10px;
   color: var(--cl-text);
-  transition: color $transition-color;
+  transition:
+    color $transition-color,
+    opacity 200ms ease;
 
   .scrolled & {
     color: var(--cl-light);
+  }
+
+  @media (hover: hover) {
+    &:hover .burgerLine:nth-child(2) {
+      transform: scaleX(0.7);
+    }
+
+    &:hover {
+      opacity: 0.75;
+    }
   }
 
   &:focus-visible {

@@ -18,6 +18,37 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+
+  // На узких экранах фото кадрируется так, что под заголовком оказываются
+  // тёмные волосы. Светлая вуаль сверху возвращает контраст тексту,
+  // а лицо в нижней части кадра остаётся видимым.
+  @include responsive(tablet) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(251 247 241 / 92%) 0%,
+        rgb(251 247 241 / 82%) 30%,
+        rgb(251 247 241 / 45%) 55%,
+        rgb(251 247 241 / 0%) 75%
+      );
+    }
+  }
+
+  @include responsive(phone) {
+    &::after {
+      background: linear-gradient(
+        180deg,
+        rgb(251 247 241 / 94%) 0%,
+        rgb(251 247 241 / 86%) 38%,
+        rgb(251 247 241 / 50%) 60%,
+        rgb(251 247 241 / 0%) 80%
+      );
+    }
+  }
 }
 
 .image {
@@ -81,6 +112,11 @@
 
   @include responsive(phone) {
     font-size: clamp(28px, 5vw, 30px);
+  }
+
+  // Мягкий светлый ореол — страховка, если вуали окажется мало
+  @include responsive(tablet) {
+    text-shadow: 0 0 18px rgb(251 247 241 / 70%);
   }
 }
 

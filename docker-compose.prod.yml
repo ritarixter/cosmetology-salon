@@ -1,0 +1,41 @@
+# Продакшен: запуск готового образа из registry (без сборки на сервере).
+#
+#   docker compose -f docker-compose.prod.yml pull
+#   docker compose -f docker-compose.prod.yml up -d
+#
+# Обновление на новую версию:
+#   TAG=1.2.0 docker compose -f docker-compose.prod.yml up -d --pull always
+
+services:
+  frontend:
+    image: ${FRONTEND_IMAGE:-arsernst/cosmetology-salon-frontend}:${TAG:-latest}
+    container_name: cosmetology-salon-frontend
+    restart: unless-stopped
+    pull_policy: always
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      # Наружу публикуется только на localhost — трафик приходит через
+      # внешний reverse proxy (nginx/traefik), который также проксирует /api.
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

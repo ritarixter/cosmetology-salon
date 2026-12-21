@@ -1,0 +1,19 @@
+# Сборка и пуш образа фронтенда.
+#
+#   npm run docker:build   — собрать
+#   npm run docker:push    — запушить
+#   npm run cicd           — собрать и запушить
+#
+# Тег и адрес API можно переопределить:
+#   TAG=1.2.0 VITE_API_URL=https://api.example.com/api/v1 npm run cicd
+
+services:
+  frontend:
+    image: ${FRONTEND_IMAGE:-arsernst/cosmetology-salon-frontend}:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api/v1}
