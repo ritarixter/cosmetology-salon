@@ -33,8 +33,8 @@ function unlockScroll() {
  * Фиксированный хэдер с эффектом стекла.
  * Комментарий дизайнера: «хэдер зафиксирован, эффект glass и при скролле всё,
  * что попадает под него, может искажаться».
- * Искажение реализовано размытием и насыщенностью (backdrop-filter):
- * SVG-фильтры преломления в backdrop-filter браузеры пока не рендерят.
+ * Преломление фона делает SVG displacement filter на backdrop-filter;
+ * если браузер его не поддерживает, остаётся стандартное стеклянное размытие.
  */
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -96,6 +96,34 @@ export function Header() {
 
   return (
     <header className={`${styles.header} ${stateClass}`}>
+      <svg className={styles.filterDefs} aria-hidden="true" focusable="false">
+        <defs>
+          <filter
+            id="liquid-glass-distortion"
+            x="-15%"
+            y="-30%"
+            width="130%"
+            height="160%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.018 0.045"
+              numOctaves="2"
+              seed="8"
+              result="glassNoise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="glassNoise"
+              scale="16"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <div className={styles.inner}>
         <Logo
           tone={isDark && !isMenuOpen ? "light" : "dark"}
@@ -112,7 +140,7 @@ export function Header() {
         >
           <ul className={styles.navList}>
             {header.navLinks.map(({ label, href }, i) => (
-              <li key={href} className={styles.navLi} style={stagger(i)}>
+              <li key={`${href}-${label}`} className={styles.navLi} style={stagger(i)}>
                 <a className={styles.navItem} href={href} onClick={closeMenu}>
                   <span className={styles.navIndex} aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}

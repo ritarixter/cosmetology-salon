@@ -40,12 +40,64 @@ export const content_de: ContentType = {
   },
   pages: {
     home: {
+      marqueeLabel: "Beliebte Behandlungen",
+      marqueeItems: [
+        "Pressotherapie",
+        "Laser-Hauterneuerung",
+        "Vakuummassage",
+        "Biorevitalisierung",
+        "Körpermyostimulation",
+        "Plasmatherapie",
+      ],
       intro: {
         titleLines: ["Studio für apparative", "und ästhetische"],
         titleAccent: "Kosmetologie",
         subtitle: "Innovation und Fürsorge — Ihr Weg zu natürlicher Schönheit",
         cta: "Behandlungen ansehen",
         ctaHref: "#procedures",
+      },
+      about: {
+        title: "Über uns",
+        description: [
+          "Unser Studio verbindet moderne Technologien der apparativen Kosmetik mit individueller Betreuung und einem hohen Maß an Vertraulichkeit.",
+          "Wir verwenden neueste Geräte und bewährte Methoden, damit Sie sich schön und selbstbewusst fühlen.",
+        ],
+        reasonsTitle: "Warum wir?",
+        reasons: [
+          {
+            title: "Qualifiziertes Personal",
+            text: "Unsere Spezialisten beantworten Ihre Fragen zu den Behandlungen.",
+          },
+          {
+            title: "Vertraulichkeit",
+            text: "Einzelheiten Ihres Besuchs können Sie mit der Administration privat besprechen.",
+          },
+          {
+            title: "Individuelle Auswahl",
+            text: "Wir wählen Behandlungen passend zu Ihren Wünschen aus.",
+          },
+          {
+            title: "Moderne Geräte",
+            text: "Wir arbeiten mit modernen Geräten und bewährten Methoden.",
+          },
+        ],
+        imageCaptionLabel: "Behandlung:",
+        procedureNames: {
+          pressotherapy: "Pressotherapie",
+          myostimulation: "Körpermyostimulation",
+          "microwave-therapy": "Mikrowellentherapie",
+          "vacuum-massage": "Vakuummassage",
+          "ultrasonic-cavitation": "Ultraschall-Kavitation",
+          "turbo-massage": "Turbomassage",
+        },
+      },
+      training: {
+        titleAccent: "Schulungen",
+        titleRest: " im Studio",
+        description:
+          "Unsere Administratorin informiert Sie über die aktuellen Kosmetikkurse, für wen sie geeignet sind und wie Sie sich anmelden können.",
+        cta: "Nach Kursen fragen ↓",
+        ctaHref: "#contacts",
       },
     },
     login: {

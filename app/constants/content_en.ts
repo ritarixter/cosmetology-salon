@@ -38,12 +38,64 @@ export const content_en = {
   },
   pages: {
     home: {
+      marqueeLabel: "Popular treatments",
+      marqueeItems: [
+        "Pressotherapy",
+        "Laser resurfacing",
+        "Vacuum massage",
+        "Biorevitalization",
+        "Body myostimulation",
+        "Plasma therapy",
+      ],
       intro: {
         titleLines: ["Studio of hardware", "and aesthetic"],
         titleAccent: "cosmetology",
         subtitle: "Innovation and care — your path to natural beauty",
         cta: "View treatments",
         ctaHref: "#procedures",
+      },
+      about: {
+        title: "About us",
+        description: [
+          "Our studio is a place where modern hardware cosmetology technologies meet an individual approach and a high level of privacy.",
+          "We use the latest equipment and proven methods to help you feel beautiful and confident.",
+        ],
+        reasonsTitle: "Why choose us?",
+        reasons: [
+          {
+            title: "Qualified specialists",
+            text: "Our specialists will answer your questions about the treatments.",
+          },
+          {
+            title: "Privacy",
+            text: "You can discuss the details of your visit with the administrator in a private chat.",
+          },
+          {
+            title: "Individual approach",
+            text: "We select treatments to suit your needs.",
+          },
+          {
+            title: "Modern equipment",
+            text: "We use modern devices and proven methods.",
+          },
+        ],
+        imageCaptionLabel: "Treatment:",
+        procedureNames: {
+          pressotherapy: "Pressotherapy",
+          myostimulation: "Body myostimulation",
+          "microwave-therapy": "Microwave therapy",
+          "vacuum-massage": "Vacuum massage",
+          "ultrasonic-cavitation": "Ultrasonic cavitation",
+          "turbo-massage": "Turbo massage",
+        },
+      },
+      training: {
+        titleAccent: "Training",
+        titleRest: " at the studio",
+        description:
+          "Our administrator can tell you which cosmetology courses are currently available, who they are suitable for, and how to sign up.",
+        cta: "Ask about courses ↓",
+        ctaHref: "#contacts",
       },
     },
     login: {

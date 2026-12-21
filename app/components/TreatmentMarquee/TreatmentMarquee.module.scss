@@ -1,0 +1,94 @@
+@use "../../styles/responsive" as *;
+
+.marquee {
+  height: 56px;
+  overflow: hidden;
+  color: var(--cl-light);
+  background-color: var(--cl-marquee);
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: marqueeScroll 34s linear infinite;
+
+  .marquee:hover & {
+    animation-play-state: paused;
+  }
+}
+
+.group {
+  display: flex;
+  flex: 0 0 max-content;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(32px, 9.0625vw, 174px);
+  width: max-content;
+  min-width: 100vw;
+  height: 100%;
+  margin: 0;
+  padding: 0 clamp(24px, 4.53125vw, 87px);
+  list-style: none;
+}
+
+.item {
+  flex: 0 0 auto;
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.375;
+  white-space: nowrap;
+}
+
+@keyframes marqueeScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@include responsive(phone) {
+  .marquee {
+    height: 48px;
+  }
+
+  .group {
+    gap: clamp(24px, 5.5vw, 33px);
+    padding-inline: 20px;
+  }
+
+  .item {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    height: auto;
+  }
+
+  .track {
+    display: block;
+    width: 100%;
+    animation: none;
+  }
+
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 24px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px 20px;
+  }
+
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+}

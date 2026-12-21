@@ -20,8 +20,8 @@ interface FooterProps {
  * блока «Обучение», полупрозрачный, с эффектом стекла — фото под ним видно
  * и слегка размыто, текст и кнопка остаются чёткими.
  *
- * Наплывание: задайте у страницы CSS-переменную --footer-overlap (высота
- * перекрытия), а блоку «Обучение» — position: sticky; bottom: 0.
+ * Вариант glass поднимается отрицательным верхним отступом на нижнюю часть
+ * фото блока «Обучение»; backdrop-filter обрабатывает только фон под футером.
  */
 export function Footer({ variant = "solid" }: FooterProps) {
   const { content, buildHref } = useLang();
@@ -53,7 +53,7 @@ export function Footer({ variant = "solid" }: FooterProps) {
             <p className={`text-lg ${styles.text}`}>{footer.text}</p>
             <Button
               href={footer.ctaHref}
-              variant="glass"
+              variant="softGlass"
               size="lg"
               className={styles.cta}
             >
