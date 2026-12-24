@@ -19,6 +19,7 @@ import { AuthProvider } from "./providers/AuthProvider";
 import { NotifyProvider } from "./providers/NotifyProvider";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.ico", sizes: "any" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
